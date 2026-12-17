@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-17
+
+### Bug Fixes
+
+- **deps:** override css-what to ^8.1.0 to resolve audit advisories ([91de72d](https://github.com/MichaelKreil/cheerio_cms/commit/91de72d34d83067dd47ec40b9a3f3f075d104fc6))
+- **build:** set rootDir explicitly for TypeScript 6 ([56f8283](https://github.com/MichaelKreil/cheerio_cms/commit/56f8283ffa2e4eda5711ceb55088484b2574c999))
+
+### Chores
+
+- update devDependencies to latest versions ([221136c](https://github.com/MichaelKreil/cheerio_cms/commit/221136c9f1c6ea9bf29c7944549d87c365aee313))
+- **deps:** bump the all group across 1 directory with 3 updates ([01f4d75](https://github.com/MichaelKreil/cheerio_cms/commit/01f4d75fbbb1f88c82da50877a51910f87d81775))
+
 ## [1.1.0] - 2026-02-18
 
 ### Features
