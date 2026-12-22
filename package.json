@@ -1,7 +1,7 @@
 {
   "name": "cheerio_cms",
   "description": "Fill HTML page templates with a menu, title, content and metadata",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "author": "Michael Kreil <github_contact@michael-kreil.de>",
   "license": "Unlicense",
   "files": [

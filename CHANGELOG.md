@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-22
+
+### Breaking Changes
+
+- replace cheerio with parse5 (#11) ([cff3bed](https://github.com/MichaelKreil/cheerio_cms/commit/cff3bed6f049a1867f29e46cd1936a5703b16e96))
+
+### Documentation
+
+- correct license name in README ([f603572](https://github.com/MichaelKreil/cheerio_cms/commit/f6035722712f1dba27ae2b9fdb1ac96f591e638a))
+
+### Tests
+
+- record Page output before replacing cheerio (#11) ([627127d](https://github.com/MichaelKreil/cheerio_cms/commit/627127d57daf504e438cf73087b183d6ae47bbc6))
+
+### Chores
+
+- **deps:** update typescript-eslint to version 8.77.0 ([f729019](https://github.com/MichaelKreil/cheerio_cms/commit/f72901960d7d4a25044ef35d847ca3c35e627172))
+
 ## [1.1.1] - 2026-12-17
 
 ### Bug Fixes
