@@ -80,7 +80,7 @@ exports[`setBaseUrl > resolves " spaced " 1`] = `"https://example.org/base/space
 
 exports[`setBaseUrl > resolves "" 1`] = `""`;
 
-exports[`setBaseUrl > resolves "#fragment" 1`] = `"https://example.org/base/#fragment"`;
+exports[`setBaseUrl > resolves "#fragment" 1`] = `"#fragment"`;
 
 exports[`setBaseUrl > resolves "../up" 1`] = `"https://example.org/up"`;
 

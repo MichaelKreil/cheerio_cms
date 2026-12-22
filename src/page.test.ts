@@ -234,4 +234,98 @@ describe('Page', () => {
 			expect(() => page.setSocialImage(123)).toThrow(TypeError);
 		});
 	});
+
+	describe('setBaseUrl and fragments', () => {
+		it('keeps links to a fragment of the same page', () => {
+			const html = page
+				.setContent('<a href="#a">1</a><a href="other#b">2</a>')
+				.setBaseUrl('https://baseurl.com/path/')
+				.render();
+			expect(html).toContain('<a href="#a">1</a><a href="https://baseurl.com/path/other#b">2</a>');
+		});
+	});
+
+	describe('attribute escaping', () => {
+		it('escapes special characters in attribute values', () => {
+			const html = page.setTitle('a < b > c & "d"', '').render();
+			expect(html).toContain('<meta property="og:title" content="a &lt; b &gt; c &amp; &quot;d&quot;">');
+		});
+	});
+
+	describe('setSocialImage with alt text', () => {
+		const alt = '<meta property="og:image:alt" content="old"><meta name="twitter:image:alt" content="old">';
+
+		it('sets the alt text', () => {
+			const html = page.addHead(alt).setSocialImage('a.png', 'new').render();
+			expect(html).toContain(
+				'<meta property="og:image:alt" content="new"><meta name="twitter:image:alt" content="new">',
+			);
+			expect(html).toContain('<meta property="og:image" content="a.png">');
+		});
+
+		it('keeps the alt text if omitted', () => {
+			expect(page.addHead(alt).setSocialImage('a.png').render()).toContain(alt);
+		});
+
+		it('throws if alt is not a string', () => {
+			// @ts-expect-error: Testing type error
+			expect(() => page.setSocialImage('a.png', 1)).toThrow(TypeError);
+		});
+	});
+
+	describe('removeMetadata', () => {
+		it('removes title, description, canonical link and social tags only', () => {
+			const keep = '<meta charset="utf-8"><meta name="viewport" content="x"><link rel="icon" href="/a.png">';
+			const remove = [
+				'<title>x</title><link rel="canonical" href="/">',
+				'<meta name="description" content="x"><meta name="image" content="x">',
+				'<meta property="og:type" content="x"><meta name="twitter:card" content="x">',
+			].join('');
+			const svg = '<svg><title>icon</title></svg>';
+			const html = new Page(`<html><head>${keep}${remove}</head><body>${svg}</body></html>`)
+				.removeMetadata()
+				.render();
+			expect(html).toBe(`<html><head>${keep}</head><body>${svg}</body></html>`);
+		});
+	});
+
+	describe('main classes', () => {
+		const main = (className: string) => new Page(`<main class="${className}"></main>`);
+
+		it('addMainClass adds a class once', () => {
+			expect(main('a').addMainClass('b').addMainClass('b').render()).toContain('<main class="a b">');
+			expect(page.addMainClass('a').render()).toContain('<main class="a">');
+		});
+
+		it('removeMainClass removes only the given class', () => {
+			expect(main('a ab b').removeMainClass('a').render()).toContain('<main class="ab b">');
+			expect(main('a').removeMainClass('a').render()).toContain('<main>');
+			expect(main('a').removeMainClass('b').render()).toContain('<main class="a">');
+		});
+
+		it('throw if not a string', () => {
+			// @ts-expect-error: Testing type error
+			expect(() => page.addMainClass(1)).toThrow(TypeError);
+			// @ts-expect-error: Testing type error
+			expect(() => page.removeMainClass(1)).toThrow(TypeError);
+		});
+	});
+
+	describe('updateGithubLink', () => {
+		it('changes only the URL', () => {
+			const html = new Page('<footer><div id="github-link"><a rel="noopener" href="/old">Edit</a></div></footer>')
+				.updateGithubLink('/new')
+				.render();
+			expect(html).toContain('<div id="github-link"><a rel="noopener" href="/new">Edit</a></div>');
+		});
+
+		it('does nothing without an existing link', () => {
+			expect(page.clone().updateGithubLink('/new').render()).toBe(page.render());
+		});
+
+		it('throws if not a string', () => {
+			// @ts-expect-error: Testing type error
+			expect(() => page.updateGithubLink(null)).toThrow(TypeError);
+		});
+	});
 });

@@ -1,5 +1,5 @@
 /**
- * Records the exact output of `Page`, so that a change of the HTML library (see issue #11)
+ * Records the exact output of `Page`, so that a change of the code or the HTML library
  * can be checked for side effects. Some snapshots capture quirks, not desired behaviour.
  *
  * Do not update the snapshots blindly with `vitest -u`: review every difference.
@@ -62,7 +62,7 @@ describe('special characters', () => {
 	it('setTitle', () => {
 		const page = withHead('<title>x</title><meta name="description" content="x">');
 		expect(page.setTitle(special, special).render()).toMatchInlineSnapshot(
-			`"<html><head><title>a &amp; b &amp;amp; c &lt; d &gt; e " f ' g ü &nbsp; h</title><meta name="description" content="a &amp; b &amp;amp; c < d > e &quot; f ' g ü &nbsp; h"></head><body></body></html>"`,
+			`"<html><head><title>a &amp; b &amp;amp; c &lt; d &gt; e " f ' g ü &nbsp; h</title><meta name="description" content="a &amp; b &amp;amp; c &lt; d &gt; e &quot; f ' g ü &nbsp; h"></head><body></body></html>"`,
 		);
 	});
 
@@ -102,7 +102,7 @@ describe('special characters', () => {
 		const page = withBody('<main></main>');
 		const content = `a & b &amp; &lt;i&gt; &copy; &nbsp;| " ' <a title='"&lt;x&gt; & y'>ü</a>`;
 		expect(page.setContent(content).render()).toMatchInlineSnapshot(
-			`"<html><head></head><body><main>a &amp; b &amp; &lt;i&gt; © &nbsp;| " ' <a title="&quot;<x> &amp; y">ü</a></main></body></html>"`,
+			`"<html><head></head><body><main>a &amp; b &amp; &lt;i&gt; © &nbsp;| " ' <a title="&quot;&lt;x&gt; &amp; y">ü</a></main></body></html>"`,
 		);
 	});
 });
@@ -128,7 +128,6 @@ describe('render', () => {
 });
 
 describe('setBaseUrl', () => {
-	// `#fragment` is meant to change: issue #11 will leave these links alone
 	it.each([
 		'#fragment',
 		'',
@@ -163,12 +162,10 @@ describe('setBaseUrl', () => {
 		);
 	});
 
-	// Quirk of cheerio: it stores both attributes under the same name, so `href` gets lost.
-	// Keeping both is an improvement, not a regression.
-	it('loses href if an SVG element also has xlink:href', () => {
+	it('keeps href and xlink:href of the same SVG element', () => {
 		const page = withBody('<svg><use href="a" xlink:href="b"></use></svg>');
 		expect(page.render()).toMatchInlineSnapshot(
-			`"<html><head></head><body><svg><use xlink:href="b"></use></svg></body></html>"`,
+			`"<html><head></head><body><svg><use href="a" xlink:href="b"></use></svg></body></html>"`,
 		);
 	});
 
