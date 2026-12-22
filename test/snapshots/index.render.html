@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="en"><head>
+		<meta charset="utf-8">
+		<title>VersaTiles</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="A completely FLOSS map stack">
+
+		<meta property="og:title" content="VersaTiles">
+		<meta property="og:description" content="A completely FLOSS map stack">
+		<meta property="og:image" content="https://versatiles.org/assets/social.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="675">
+		<meta property="og:image:alt" content="VersaTiles — a complete FLOSS map stack">
+		<meta property="og:url" content="https://versatiles.org/">
+		<meta property="og:site_name" content="VersaTiles">
+		<meta property="og:type" content="website">
+		<link rel="canonical" href="https://versatiles.org/">
+		<link rel="me" href="https://mastodon.social/@VersaTiles">
+		
+		<meta name="twitter:title" content="VersaTiles">
+		<meta name="twitter:description" content="A completely FLOSS map stack">
+		<meta name="twitter:image" content="https://versatiles.org/assets/social.png">
+		<meta name="twitter:image:alt" content="VersaTiles — a complete FLOSS map stack">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="shortcut icon" sizes="16x16 24x24 32x32 48x48 64x64" href="/assets/logo/favicon.ico">
+		<link rel="icon" type="image/png" href="/assets/logo/versatiles.32.png" sizes="32x32">
+		<link rel="icon" type="image/png" href="/assets/logo/versatiles.48.png" sizes="48x48">
+		<link rel="icon" type="image/png" href="/assets/logo/versatiles.64.png" sizes="64x64">
+		<link rel="icon" type="image/png" href="/assets/logo/versatiles.96.png" sizes="96x96">
+
+		<link rel="stylesheet" href="/assets/style.css">
+	</head>
+
+	<body data-color-mode="dark" data-light-theme="dark" data-dark-theme="dark">
+		<a href="#main-content" class="skip-link">Skip to main content</a>
+		<header>
+			<nav aria-label="Main navigation">
+				<a class="logo" href="https://versatiles.org" aria-label="VersaTiles home">
+					<img src="/assets/logo/versatiles.svg" alt="VersaTiles">
+				</a>
+				<button class="menu-toggle" type="button" popovertarget="site-menu">
+					<svg viewBox="0 0 19 12" aria-hidden="true">
+						<rect width="5" height="5"></rect>
+						<rect x="7" width="5" height="5"></rect>
+						<rect x="14" width="5" height="5"></rect>
+						<rect y="7" width="5" height="5"></rect>
+						<rect x="7" y="7" width="5" height="5"></rect>
+						<rect x="14" y="7" width="5" height="5"></rect>
+					</svg>
+					<span>Menu</span>
+				</button>
+				<ul id="site-menu" role="list" popover=""><li class="selected"><a aria-current="page" href="https://versatiles.org/">Overview</a></li><li><a href="https://versatiles.org/showcases/">Showcase</a></li><li><a href="https://versatiles.org/playground/">Playground</a></li><li><a href="https://versatiles.org/tools/">Tools</a></li><li><a href="https://download.versatiles.org/">Download</a></li><li><a href="https://docs.versatiles.org/">Docs</a></li><li class="github-icon"><a aria-label="GitHub" href="https://github.com/versatiles-org/"></a></li></ul>
+			</nav>
+		</header>
+		<main id="main-content" class="markdown-body" aria-label="Page content"><div id="logoblock">
+	<img src="assets/logo/versatiles.svg" alt="VersaTiles logo" style="background-color: transparent;" width="118" height="136">
+	<div>
+		<h1>VersaTiles</h1>
+		<p>
+			<span>a</span>
+			<span>complete</span>
+			<span><abbr title="Free, Libre and Open Source Software">FLOSS</abbr></span>
+			<span>map</span>
+			<span>stack</span>
+		</p>
+	</div>
+</div>
+
+<hero>VersaTiles is a completely <a href="https://en.wikipedia.org/wiki/Free_and_open-source_software">FLOSS</a> stack
+	for generating, distributing, and using map tiles based on OpenStreetMap data, free of any commercial interests.
+</hero>
+
+<p>VersaTiles is a free and open alternative to commercial map services like Google Maps or Mapbox. It is designed for
+	newsrooms, NGOs, developers, and public institutions who need reliable maps without vendor lock-in. VersaTiles is
+	fully self-hostable, requires no API keys, charges no usage fees, and does not track your users.</p>
+
+<h2>Try it out</h2>
+
+<link rel="preload" href="https://tiles.versatiles.org/assets/lib/maplibre-gl/maplibre-gl.css" as="style">
+<link rel="preload" href="https://tiles.versatiles.org/assets/lib/maplibre-gl/maplibre-gl.js" as="script">
+<link rel="stylesheet" type="text/css" href="https://tiles.versatiles.org/assets/lib/maplibre-gl/maplibre-gl.css">
+<script src="https://tiles.versatiles.org/assets/lib/maplibre-gl/maplibre-gl.js"></script>
+<script src="https://tiles.versatiles.org/assets/lib/versatiles-style/versatiles-style.js"></script>
+<style scoped="">
+	#map-wrap {
+		position: relative;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+	}
+
+	@media (min-width: 640px) {
+		#map-wrap {
+			width: auto;
+			margin-left: auto;
+		}
+	}
+
+	#map {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		min-height: 240px;
+		overflow: hidden;
+	}
+
+	#map-styles {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		background: rgba(15, 15, 18, 0.75);
+		border-radius: 6px;
+		padding: 3px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		width: fit-content;
+		margin: 0.75rem auto 0;
+	}
+
+	#map-styles-track {
+		position: absolute;
+		inset: 3px;
+		width: calc((100% - 6px) / 3);
+		border-radius: 4px;
+		background: #c9850a;
+		transform: translateX(calc(var(--pos, 0) * 100%));
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		pointer-events: none;
+	}
+
+	.map-style-btn {
+		position: relative;
+		z-index: 1;
+		padding: 4px 16px;
+		border: none;
+		border-radius: 4px;
+		background: transparent;
+		color: rgba(255, 255, 255, 0.55);
+		cursor: pointer;
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		transition: color 0.25s;
+		white-space: nowrap;
+		font-family: inherit;
+	}
+
+	.map-style-btn:hover {
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.map-style-btn.active {
+		color: #fff;
+	}
+
+	.maplibregl-ctrl-attrib {
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+</style>
+<div id="map-wrap">
+	<div id="map" role="img" aria-label="Interactive map of Berlin rendered with VersaTiles"></div>
+	<div id="map-styles">
+		<div id="map-styles-track"></div>
+		<button type="button" class="map-style-btn active" data-style="colorful" aria-pressed="true">Colorful</button>
+		<button type="button" class="map-style-btn" data-style="gray-dark" aria-pressed="false">Gray</button>
+		<button type="button" class="map-style-btn" data-style="satellite" aria-pressed="false">Satellite</button>
+	</div>
+</div>
+<script>
+	const urls = { base: 'https://tiles.versatiles.org' };
+
+	// VersaTiles Style v6: every vector/raster style comes from osm({ theme }) or satellite(),
+	// and inlineSources() folds the TileJSONs in — the relative tile URLs they list would not
+	// resolve otherwise, and it also carries over the attribution.
+	function buildStyle(name) {
+		const style = name === 'satellite'
+			? VersaTilesStyle.satellite({ urls })
+			: VersaTilesStyle.osm({ urls, theme: name, features: { landcover: true } });
+		return VersaTilesStyle.inlineSources(style);
+	}
+
+	(async () => {
+		const map = new maplibregl.Map({
+			container: 'map',
+			style: await buildStyle('colorful'),
+			bounds: [13.09, 52.33, 13.74, 52.68],
+			maxZoom: 18,
+			attributionControl: false,
+		});
+
+		map.addControl(new maplibregl.FullscreenControl());
+		map.addControl(new maplibregl.AttributionControl({}));
+
+		map.on('load', () => {
+			const container = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+			if (container) {
+				container.classList.remove('maplibregl-compact-show');
+				container.style.opacity = '1';
+			}
+		});
+
+		const buttons = document.querySelectorAll('.map-style-btn');
+		const track = document.getElementById('map-styles');
+
+		buttons.forEach((btn, i) => {
+			btn.addEventListener('click', async () => {
+				const prev = document.querySelector('.map-style-btn.active');
+				prev.classList.remove('active');
+				prev.setAttribute('aria-pressed', 'false');
+				btn.classList.add('active');
+				btn.setAttribute('aria-pressed', 'true');
+				track.style.setProperty('--pos', i);
+				map.setStyle(await buildStyle(btn.dataset.style));
+			});
+		});
+	})();
+</script>
+
+<h2>Sponsor us</h2>
+
+<p style="text-align:center; margin:2rem 0">
+	VersaTiles is free and self-hostable, but it runs on donations and is heavily underfunded.
+	If VersaTiles helps you, please help us. If your company uses VersaTiles instead of a commercial
+	map service, we ask you to give back <strong>20% of what you save</strong>. If commercial map
+	hosting would cost you $1,000 a month, that is $200 a month, and you still save $800. See the
+	<a href="/terms/">terms of use</a>.
+</p>
+
+<figure class="funding-goal">
+	<figcaption class="funding-goal__headline"><strong>$500</strong> of $1,500 a month</figcaption>
+	<div class="funding-goal__track" role="meter" aria-label="Monthly sponsorship income" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="500" aria-valuetext="$500 of $1,500 a month"><div class="funding-goal__fill" style="width:33.33%"></div></div>
+	<div class="funding-goal__note">33% of what infrastructure and one dedicated maintenance day per week cost.</div>
+</figure>
+
+<div id="sponsor-buttons">
+	<a class="sponsor-btn sponsor-btn--github" href="https://github.com/sponsors/versatiles-org" rel="noopener" target="_blank">
+		<svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+			<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"></path>
+		</svg>
+		Sponsor on GitHub
+	</a>
+	<a class="sponsor-btn sponsor-btn--oc" href="https://opencollective.com/versatiles" rel="noopener" target="_blank">
+		<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+			<path d="M16.75 3.77a9.5 9.5 0 1 0 0 16.46"></path>
+			<path d="M20.23 7.25a9.5 9.5 0 0 1 0 9.5"></path>
+		</svg>
+		Sponsor on Open Collective
+	</a>
+	<a class="sponsor-btn sponsor-btn--donate" href="https://donate.stripe.com/00w6oJ3EMfca6J35Jb1ck00?client_reference_id=versatiles-startpage" rel="noopener" target="_blank">
+		<svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+			<path d="m8 14.25.345.666a.75.75 0 0 1-.69 0l-.008-.004-.018-.01a7.152 7.152 0 0 1-.31-.17 22.055 22.055 0 0 1-3.434-2.414C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002Z"></path>
+		</svg>
+		Donate
+		<span class="sponsor-btn__methods" role="img" aria-label="Apple Pay, Google Pay, PayPal, Visa, Mastercard, SEPA"></span>
+	</a>
+</div>
+
+<h2>Sponsors</h2>
+
+<p style="text-align:center; margin:2rem 0">
+	A big thank-you to everyone helping keep VersaTiles going.
+	See <a href="/sponsors/#tiers">how we thank sponsors</a>.
+</p>
+
+<div class="sponsor-logos">
+	<a href="https://versatiles.org/sponsors/" rel="noopener">
+		<img src="https://versatiles.org/sponsors/sponsors.svg" alt="VersaTiles sponsors" loading="lazy">
+	</a>
+</div>
+
+<h2>How it works</h2>
+
+<div id="pipeline">
+	<div class="pipeline-step">
+		<strong>Generate</strong>
+		<span>Turn OpenStreetMap data and satellite imagery into optimized tiles — or <a href="https://download.versatiles.org/">download ready-made ones</a>.</span>
+	</div>
+	<div class="pipeline-step">
+		<strong>Serve</strong>
+		<span>Deliver tiles to clients using a lightweight, high-performance tile server.</span>
+	</div>
+	<div class="pipeline-step">
+		<strong>Render</strong>
+		<span>Show beautiful maps on the web, Android, and iOS using <a href="https://maplibre.org/">MapLibre</a> with
+			professionally designed styles.</span>
+	</div>
+	<div class="pipeline-step">
+		<strong>Tools</strong>
+		<span>Customize styles, set up servers, explore map data, and edit maps — all with our interactive tools.</span>
+	</div>
+</div>
+
+<h2>Explore VersaTiles</h2>
+
+<section class="cards-section">
+<h3>Live demos &amp; tools</h3>
+<div class="cards-grid">
+<article class="card">
+<img class="card__thumb" src="/assets/cards/tile-server.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://tiles.versatiles.org/">Tile server &amp; style picker</a></h4>
+<p class="card__hook">Use our public tile server and build your own map styles.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/aerial-imagery.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://tiles.versatiles.org/#map=16/52.518637/13.376013&amp;style=satellite&amp;config=eyJvdmVybGF5IjpmYWxzZX0">Aerial imagery</a></h4>
+<p class="card__hook">Free, high-resolution orthophotos served as map tiles.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/orthophotos" rel="noopener" aria-label="Aerial imagery source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/terrain.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://tiles.versatiles.org/#map=13.86/46.67217/9.54747/-62.6/60&amp;style=satellite&amp;config=eyJ0ZXJyYWluIjp0cnVlfQ">3D terrain &amp; elevation</a></h4>
+<p class="card__hook">Global elevation data with hillshading and 3D terrain.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/studio.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-studio">VersaTiles Studio</a></h4>
+<p class="card__hook">Free desktop app to inspect map tiles, design styles and create new tile sets. For macOS, Windows and Linux.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/landcover.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/landcover-vectors">Global land cover</a></h4>
+<p class="card__hook">Forests, farmland and cities worldwide as vector tiles, from ESA and OpenStreetMap data.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/geocoder.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://docs.versatiles.org/guides/use_geocode_versatiles_org">Address search</a></h4>
+<p class="card__hook">Free worldwide geocoder for OpenStreetMap addresses and places, ready for MapLibre.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/photon-stack" rel="noopener" aria-label="Address search source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/styler.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/maplibre-versatiles-styler/">Style customizer</a></h4>
+<p class="card__hook">A MapLibre control to recolor, switch fonts/language, and export styles.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/maplibre-versatiles-styler" rel="noopener" aria-label="Style customizer source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/showcases.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/showcases/">Showcases</a></h4>
+<p class="card__hook">Real-world maps and creative uses of VersaTiles.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/showcases/blob/main/showcases.yaml" rel="noopener" aria-label="Showcases source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/map-editor.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/versatiles-map-editor/">Map editor</a></h4>
+<p class="card__hook">Drop pins, draw shapes, share editable maps in the browser.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-map-editor" rel="noopener" aria-label="Map editor source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/map-animator.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/versatiles-map-animator/">Map animator</a></h4>
+<p class="card__hook">Compose camera flights over 3D maps in the browser, and render them as video.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-map-animator" rel="noopener" aria-label="Map animator source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/playground.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/playground/">Playground</a></h4>
+<p class="card__hook">Runnable code examples for VersaTiles + MapLibre, right in the browser.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/playground" rel="noopener" aria-label="Playground source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/documentation.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://docs.versatiles.org">Documentation</a></h4>
+<p class="card__hook">The complete docs hub for the ecosystem.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-documentation" rel="noopener" aria-label="Documentation source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/download.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://download.versatiles.org/">Download free map data</a></h4>
+<p class="card__hook">Ready-made tile data for the whole world.</p>
+
+</article>
+</div>
+</section>
+<section class="cards-section">
+<h3>Servers &amp; CLIs</h3>
+<div class="cards-grid">
+<article class="card">
+<img class="card__thumb" src="/assets/cards/setup-server.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/tools/setup_server">Server setup wizard</a></h4>
+<p class="card__hook">Answer a few questions, get a copy-pasteable install command.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/versatiles-rs.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-rs">VersaTiles CLI</a></h4>
+<p class="card__hook">Rust CLI to convert, validate, and serve tiles. Install via Homebrew, Cargo, or Docker.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/node-server.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://www.npmjs.com/package/@versatiles/server">Node tile server</a></h4>
+<p class="card__hook">Lightweight Node.js server for <code>.versatiles</code> containers.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/node-versatiles-server" rel="noopener" aria-label="Node tile server source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/google-cloud.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://www.npmjs.com/package/@versatiles/google-cloud">Google Cloud server</a></h4>
+<p class="card__hook">Serve tiles + assets straight from a GCS bucket on Google Cloud Run. Perfect for newsrooms.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/node-versatiles-google-cloud" rel="noopener" aria-label="Google Cloud server source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/docker.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://hub.docker.com/u/versatiles">Docker images</a></h4>
+<p class="card__hook">Production-ready images: versatiles, versatiles-frontend, versatiles-nginx, and more.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-docker" rel="noopener" aria-label="Docker images source on GitHub">Source</a>
+</article>
+</div>
+</section>
+<section class="cards-section">
+<h3>Libraries</h3>
+<div class="cards-grid">
+<article class="card">
+<img class="card__thumb" src="/assets/cards/style-toolkit.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://www.npmjs.com/package/@versatiles/style">Style toolkit</a></h4>
+<p class="card__hook">Generate MapLibre styles: Colorful, Natural, Muted, Gray, Toner, Satellite.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-style" rel="noopener" aria-label="Style toolkit source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/container.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://www.npmjs.com/package/@versatiles/container">Container reader</a></h4>
+<p class="card__hook">Read <code>.versatiles</code> files in Node and the browser.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/node-versatiles-container" rel="noopener" aria-label="Container reader source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/svelte.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/node-versatiles-svelte/">Svelte components</a></h4>
+<p class="card__hook"><code>BasicMap</code>, <code>BBoxMap</code>, <code>LocatorMap</code> for VersaTiles.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/node-versatiles-svelte" rel="noopener" aria-label="Svelte components source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/svg-renderer.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/versatiles-svg-renderer/demo/index.html">SVG renderer</a></h4>
+<p class="card__hook">Render print-quality maps as SVG or PNG, without a browser.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-svg-renderer" rel="noopener" aria-label="SVG renderer source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/frontend.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-frontend/releases/latest">Frontend bundles</a></h4>
+<p class="card__hook">Pre-packaged web frontends with MapLibre, fonts, sprites, and styles.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-frontend" rel="noopener" aria-label="Frontend bundles source on GitHub">Source</a>
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/choropleth.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-choro">Choropleth pipeline <em>(experimental)</em></a></h4>
+<p class="card__hook">Docker WebUI + CLI for building choropleth maps.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/orthophotos.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://versatiles.org/orthophotos/">Orthophoto coverage</a></h4>
+<p class="card__hook">See the current state of the scrapers fetching high-resolution orthophotos.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/orthophotos" rel="noopener" aria-label="Orthophoto coverage source on GitHub">Source</a>
+</article>
+</div>
+</section>
+<section class="cards-section">
+<h3>Fonts &amp; glyphs</h3>
+<div class="cards-grid">
+<article class="card">
+<img class="card__thumb" src="/assets/cards/glyphs.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-glyphs-rs">SDF glyph generator</a></h4>
+<p class="card__hook">Rust tool that produces high-precision SDF glyph PBFs from TTF/OTF fonts.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/fonts.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-fonts/releases/latest">Pre-built fonts</a></h4>
+<p class="card__hook">Ready-to-use Fira, Lato, Noto, Roboto glyph archives.</p>
+<a class="card__repo" href="https://github.com/versatiles-org/versatiles-fonts" rel="noopener" aria-label="Pre-built fonts source on GitHub">Source</a>
+</article>
+</div>
+</section>
+<section class="cards-section">
+<h3>Spec &amp; community</h3>
+<div class="cards-grid">
+<article class="card">
+<img class="card__thumb" src="/assets/cards/spec.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org/versatiles-spec">Container spec</a></h4>
+<p class="card__hook">Open specification for the <code>.versatiles</code> tile container format.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/status.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://status.versatiles.org/">Service status</a></h4>
+<p class="card__hook">Live checks of our map tiles, downloads, geocoder and websites.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/github.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://github.com/versatiles-org">GitHub org</a></h4>
+<p class="card__hook">All repos, issues, discussions.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/mastodon.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://mastodon.social/@VersaTiles">Mastodon</a></h4>
+<p class="card__hook">Project updates and ecosystem news.</p>
+
+</article>
+<article class="card">
+<img class="card__thumb" src="/assets/cards/bluesky.webp" alt="" loading="lazy">
+<h4 class="card__title"><a class="card__link" href="https://bsky.app/profile/versatiles.bsky.social">Bluesky</a></h4>
+<p class="card__hook">Project updates on Bluesky.</p>
+
+</article>
+</div>
+</section>
+
+<h2>Highlights</h2>
+
+<ul>
+	<li><strong>2026-12-15</strong> - We released <a href="https://github.com/versatiles-org/versatiles-studio">VersaTiles Studio</a>, a free desktop app for macOS,
+		Windows and Linux to inspect map tiles, design styles and create new tile sets.</li>
+	<li><strong>2026-09-01</strong> - Michael published an <a href="https://versatiles.org/offener-brief-an-die-ard/">open
+			letter to the ARD</a> (in German) on who takes responsibility for open map infrastructure.</li>
+	<li><strong>2026-07-22</strong> - We're forming a <a href="https://versatiles.org/consortium/">VersaTiles
+			consortium</a> - looking for ten organizations to build Europe's first user-funded consortium for open map
+		infrastructure.</li>
+	<li><strong>2026-05-07</strong> - We published our <a href="https://versatiles.org/versatiles-map-animator/">map
+			animation tool</a> for composing camera animations on a VersaTiles map, right in the browser.</li>
+	<li><strong>2026-04-05</strong> - We released <a href="https://tiles.versatiles.org/#map=13.86/46.67217/9.54747/-62.6/60&amp;style=satellite&amp;config=eyJ0ZXJyYWluIjp0cnVlfQ">global
+			elevation data</a>, enabling hillshading and 3D terrain visualization in VersaTiles maps.</li>
+	<li><strong>2026-01-02</strong> - <a href="https://github.com/versatiles-org/versatiles-rs/">versatiles-rs</a> got
+		<a href="https://www.npmjs.com/package/@versatiles/versatiles-rs">Node.js bindings</a>.
+	</li>
+	<li><strong>2025-10-08</strong> - We published <strong>global imagery data</strong>, combining free
+		satellite and aerial orthophotos: <a href="https://tiles.versatiles.org/#map=4.17/51.7/11.44&amp;style=satellite">tiles.versatiles.org</a></li>
+	<li><strong>2025-08-17</strong> - Michael presented <em><a href="https://media.ccc.de/v/froscon2025-3303-versatiles_-_finally_maps_for_everyone">VersaTiles - finally
+				maps for everyone</a></em> at FrOSCon 2025.</li>
+	<li><strong>2025-03-04</strong> - The documentation moved to its own site: <a href="https://docs.versatiles.org">docs.versatiles.org</a></li>
+	<li><strong>2025-02-01</strong> - We released our free <a href="https://versatiles.org/versatiles-map-editor/">map
+			editor</a>.</li>
+	<li><strong>2024-09-25</strong> - German magazine <a href="https://www.heise.de/news/VersaTiles-Open-Source-Projekt-als-Alternative-zu-kommerziellen-Kartendiensten-9952858.html">Heise</a>
+		featured VersaTiles as an open alternative to commercial map providers.</li>
+	<li><strong>2024-07-30</strong> - Our <a href="https://versatiles.org/tools/setup_server">setup-server tool</a> went
+		online.</li>
+	<li><strong>2023-07-16</strong> - <a href="https://versatiles.org">versatiles.org</a> officially launched.</li>
+</ul>
+
+<h2>Roadmap</h2>
+
+<div id="roadmap">
+	<div class="roadmap-category roadmap-done">
+		<h3><span class="status-badge">Done</span></h3>
+		<ul class="roadmap-items">
+			<li class="roadmap-item"><a href="https://docs.versatiles.org">Publish documentation at docs.versatiles.org</a>
+			</li>
+			<li class="roadmap-item"><a href="https://versatiles.org/versatiles-map-editor/">Publish map
+					editor</a></li>
+			<li class="roadmap-item"><a href="https://github.com/versatiles-org/versatiles-docker/tree/main/versatiles-nginx">Publish Docker
+					container with nginx and TLS</a></li>
+			<li class="roadmap-item"><a href="https://www.npmjs.com/package/@versatiles/versatiles-rs">Add Node.js bindings
+					to the VersaTiles Rust CLI</a></li>
+			<li class="roadmap-item"><a href="https://tiles.versatiles.org/#map=4.19/49.22/10.14&amp;style=satellite">Publish
+					satellite and aerial imagery</a></li>
+			<li class="roadmap-item"><a href="https://github.com/versatiles-org/maplibre-versatiles-styler">Publish style
+					editor plugin for MapLibre GL JS</a></li>
+			<li class="roadmap-item"><a href="https://versatiles.org/tools/setup_server">Publish interactive server setup
+					tool</a></li>
+			<li class="roadmap-item"><a href="https://github.com/versatiles-org/versatiles-svg-renderer">Add SVG export for
+					print-quality maps</a></li>
+			<li class="roadmap-item">Publish free global elevation and terrain data — <em>enable hillshading and 3D terrain
+					visualization</em></li>
+			<li class="roadmap-item">Simplify conversion from GeoJSON to vector tiles — <em>easily add your own data layers
+					to VersaTiles maps</em></li>
+			<li class="roadmap-item">Migrate tile generation to Planetiler — <em>faster and better tile generation from OSM
+					data</em></li>
+			<li class="roadmap-item">Integrate global land cover data — <em>add vegetation, urban areas, and other land use
+					information</em></li>
+			<li class="roadmap-item"><a href="https://github.com/versatiles-org/versatiles-style">Build a new style
+					engine</a></li>
+			<li class="roadmap-item"><a href="https://github.com/versatiles-org/versatiles-studio">Release VersaTiles
+					Studio</a>, an all-in-one app for map creation — <em>create and export custom maps without code</em></li>
+		</ul>
+	</div>
+	<div class="roadmap-category roadmap-planned">
+		<h3><span class="status-badge">Planned</span></h3>
+		<ul class="roadmap-items">
+			<li class="roadmap-item">Find partners and sponsors — <em>ensure long-term sustainability of the project</em>
+			</li>
+		</ul>
+	</div>
+	<div class="roadmap-category roadmap-exploring">
+		<h3><span class="status-badge">Exploring</span> funding needed</h3>
+		<ul class="roadmap-items">
+			<li class="roadmap-item">Update and extend satellite imagery — <em>improve coverage and resolution
+					worldwide</em></li>
+			<li class="roadmap-item">Provide new vector tiles for hillshading and contour lines</li>
+		</ul>
+	</div>
+</div>
+
+<h2>Funded by</h2>
+
+<p style="text-align:center; margin:3rem 0">
+	<a href="https://nlnet.nl/project/VersaTiles/"><img src="/assets/logo/nlnet-white.svg" alt="NLnet Foundation logo" width="139" height="52" loading="lazy" style="background-color: transparent;margin-right:30px"></a>
+	<a href="https://nlnet.nl/project/VersaTiles/"><img src="/assets/logo/ngi0core-white.svg" alt="NGI Zero Core logo" width="166" height="52" loading="lazy" style="background-color: transparent;"></a>
+	<br>
+	<small>Funded by European Commission's Next Generation Internet programme<br>through the NGI0 Commons Fund by
+		NLnet.</small>
+</p>
+
+<p style="text-align:center; margin:3rem 0">
+	<a href="https://www.miz-babelsberg.de/foerderung/foerderprojekte-alumni/details/versatiles-editorial-tools.html"><img src="/assets/logo/miz.png" alt="MIZ Babelsberg — media innovation centre logo" width="294" height="36" loading="lazy" style="background-color: transparent;"></a>
+	<br>
+	<small>MIZ-Babelsberg has funded the development of the "VersaTiles Editorial Tools"</small>
+</p></main>
+		<footer role="contentinfo" aria-label="Site information">
+			<div id="social-links">
+				Follow us on <a href="https://mastodon.social/@VersaTiles">Mastodon</a> and
+				<a href="https://bsky.app/profile/versatiles.bsky.social">Bluesky</a>
+			</div>
+			<div id="support-link">
+				VersaTiles is free. <a href="https://versatiles.org/donate/">Please support us</a>
+			</div>
+			<div id="legal-links">
+				<a href="https://versatiles.org/terms/">Terms of use</a> ·
+				<a href="https://versatiles.org/privacy/">Privacy</a> ·
+				<a href="https://versatiles.org/imprint/">Imprint</a>
+			</div>
+		<div id="github-link"><a target="_blank" href="https://github.com/versatiles-org/versatiles-org.github.io/tree/main/docs/index.html" rel="noopener">Improve this page on GitHub</a></div></footer>
+	
+
+</body></html>

@@ -1,0 +1,103 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`inserted HTML > addHead: closing tag of the parent 1`] = `"<html><head><meta charset="utf-8">ab</head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: comments 1`] = `"<html><head><meta charset="utf-8"><!-- a --><p>b<!-- c --></p></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: empty string 1`] = `"<html><head><meta charset="utf-8"></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: html, head and body tags 1`] = `"<html><head><meta charset="utf-8"><title>x</title>z</head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: inline SVG 1`] = `"<html><head><meta charset="utf-8"><svg viewBox="0 0 1 1"><linearGradient id="a"></linearGradient><path d="M0 0"></path><foreignObject><p>x</p></foreignObject></svg></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: noscript 1`] = `"<html><head><meta charset="utf-8"><noscript><img src="a.png" alt="a & b"></noscript></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: pre with leading newline 1`] = `
+"<html><head><meta charset="utf-8"><pre>
+a
+</pre></head><body></body></html>"
+`;
+
+exports[`inserted HTML > addHead: script 1`] = `"<html><head><meta charset="utf-8"><script>if (a < b && c > d) "<b>";</script></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: style 1`] = `"<html><head><meta charset="utf-8"><style>a > b { content: "&amp;" }</style></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: table rows without table 1`] = `"<html><head><meta charset="utf-8"><tr><td>1</td></tr></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: table without tbody 1`] = `"<html><head><meta charset="utf-8"><table><tbody><tr><td>1</td></tr></tbody></table></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: template 1`] = `"<html><head><meta charset="utf-8"><template><tr><td>x</td></tr></template></head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: text 1`] = `"<html><head><meta charset="utf-8"> text </head><body></body></html>"`;
+
+exports[`inserted HTML > addHead: void and boolean attributes 1`] = `"<html><head><meta charset="utf-8"><br><input disabled="" value="a"><p hidden="">x</p></head><body></body></html>"`;
+
+exports[`inserted HTML > setContent: closing tag of the parent 1`] = `"<html><head></head><body><main>ab</main></body></html>"`;
+
+exports[`inserted HTML > setContent: comments 1`] = `"<html><head></head><body><main><!-- a --><p>b<!-- c --></p></main></body></html>"`;
+
+exports[`inserted HTML > setContent: empty string 1`] = `"<html><head></head><body><main></main></body></html>"`;
+
+exports[`inserted HTML > setContent: html, head and body tags 1`] = `"<html><head></head><body><main><title>x</title>z</main></body></html>"`;
+
+exports[`inserted HTML > setContent: inline SVG 1`] = `"<html><head></head><body><main><svg viewBox="0 0 1 1"><linearGradient id="a"></linearGradient><path d="M0 0"></path><foreignObject><p>x</p></foreignObject></svg></main></body></html>"`;
+
+exports[`inserted HTML > setContent: noscript 1`] = `"<html><head></head><body><main><noscript><img src="a.png" alt="a & b"></noscript></main></body></html>"`;
+
+exports[`inserted HTML > setContent: pre with leading newline 1`] = `
+"<html><head></head><body><main><pre>
+a
+</pre></main></body></html>"
+`;
+
+exports[`inserted HTML > setContent: script 1`] = `"<html><head></head><body><main><script>if (a < b && c > d) "<b>";</script></main></body></html>"`;
+
+exports[`inserted HTML > setContent: style 1`] = `"<html><head></head><body><main><style>a > b { content: "&amp;" }</style></main></body></html>"`;
+
+exports[`inserted HTML > setContent: table rows without table 1`] = `"<html><head></head><body><main>1</main></body></html>"`;
+
+exports[`inserted HTML > setContent: table without tbody 1`] = `"<html><head></head><body><main><table><tbody><tr><td>1</td></tr></tbody></table></main></body></html>"`;
+
+exports[`inserted HTML > setContent: template 1`] = `"<html><head></head><body><main><template><tr><td>x</td></tr></template></main></body></html>"`;
+
+exports[`inserted HTML > setContent: text 1`] = `"<html><head></head><body><main> text </main></body></html>"`;
+
+exports[`inserted HTML > setContent: void and boolean attributes 1`] = `"<html><head></head><body><main><br><input disabled="" value="a"><p hidden="">x</p></main></body></html>"`;
+
+exports[`render > source: comments around html 1`] = `"<!-- a --><!DOCTYPE html><!-- b --><html><head></head><body></body></html><!-- c -->"`;
+
+exports[`render > source: empty string 1`] = `"<html><head></head><body></body></html>"`;
+
+exports[`render > source: legacy doctype 1`] = `"<!DOCTYPE html><html><head></head><body><p>text</p></body></html>"`;
+
+exports[`render > source: no doctype 1`] = `"<html><head></head><body>text</body></html>"`;
+
+exports[`render > source: text only 1`] = `"<html><head></head><body>text</body></html>"`;
+
+exports[`render > source: unclosed and misnested tags 1`] = `"<html><head></head><body><ul><li>1</li><li>2</li></ul><p><b>a<i>b</i></b><i>c</i></p></body></html>"`;
+
+exports[`setBaseUrl > resolves " spaced " 1`] = `"https://example.org/base/spaced"`;
+
+exports[`setBaseUrl > resolves "" 1`] = `""`;
+
+exports[`setBaseUrl > resolves "#fragment" 1`] = `"https://example.org/base/#fragment"`;
+
+exports[`setBaseUrl > resolves "../up" 1`] = `"https://example.org/up"`;
+
+exports[`setBaseUrl > resolves "//host.org/path" 1`] = `"https://host.org/path"`;
+
+exports[`setBaseUrl > resolves "/?a=1&b=2" 1`] = `"https://example.org/?a=1&amp;b=2"`;
+
+exports[`setBaseUrl > resolves "?query=1" 1`] = `"https://example.org/base/?query=1"`;
+
+exports[`setBaseUrl > resolves "data:text/plain,a" 1`] = `"data:text/plain,a"`;
+
+exports[`setBaseUrl > resolves "http://host.org/path" 1`] = `"http://host.org/path"`;
+
+exports[`setBaseUrl > resolves "httpfoo" 1`] = `"httpfoo"`;
+
+exports[`setBaseUrl > resolves "javascript:void(0)" 1`] = `"javascript:void(0)"`;
+
+exports[`setBaseUrl > resolves "mailto:a@example.org" 1`] = `"mailto:a@example.org"`;
+
+exports[`setBaseUrl > resolves "ü ö" 1`] = `"https://example.org/base/%C3%BC%20%C3%B6"`;

@@ -32,7 +32,7 @@ describe('Page', () => {
 	describe('setTitle', () => {
 		it('setTitle sets the document title', () => {
 			page.setTitle('New Title', 'New Description');
-			const html = page.$('head').html();
+			const html = page.render();
 			expect(html).toContain('<title>New Title</title>');
 			expect(html).toContain('<meta property="og:title" content="New Title">');
 			expect(html).toContain('<meta name="twitter:title" content="New Title">');
@@ -40,7 +40,7 @@ describe('Page', () => {
 
 		it('setTitle sets the document description', () => {
 			page.setTitle('New Title', 'New Description');
-			const html = page.$('head').html();
+			const html = page.render();
 			expect(html).toContain('<meta name="description" content="New Description">');
 			expect(html).toContain('<meta property="og:description" content="New Description">');
 			expect(html).toContain('<meta name="twitter:description" content="New Description">');
@@ -85,12 +85,14 @@ describe('Page', () => {
 				{ title: 'Docs', url: '/docs' },
 			];
 			page.setMenu(entries, 'Home', 'https://github.com/example-org/');
-			const html = page.$('nav ul').html();
-			expect(html).toBe(
+			const html = page.render();
+			expect(html).toContain(
 				[
+					'<ul>',
 					'<li class="selected"><a href="/">Home</a></li>',
 					'<li><a href="/docs">Docs</a></li>',
 					'<li class="github-icon"><a href="https://github.com/example-org/"></a></li>',
+					'</ul>',
 				].join(''),
 			);
 		});
@@ -101,12 +103,14 @@ describe('Page', () => {
 				{ title: 'Docs', url: '/docs' },
 			];
 			page.setMenu(entries, 'Docs', 'https://github.com/example-org/');
-			const html = page.$('nav ul').html();
-			expect(html).toBe(
+			const html = page.render();
+			expect(html).toContain(
 				[
+					'<ul>',
 					'<li><a href="/">Home</a></li>',
 					'<li class="selected"><a href="/docs">Docs</a></li>',
 					'<li class="github-icon"><a href="https://github.com/example-org/"></a></li>',
+					'</ul>',
 				].join(''),
 			);
 		});
@@ -219,7 +223,7 @@ describe('Page', () => {
 		it('sets value', () => {
 			const p = new Page(template);
 			p.setSocialImage('new-image.png');
-			const html = p.$('head').html();
+			const html = p.render();
 			expect(html).toContain('meta property="og:image" content="new-image.png"');
 			expect(html).toContain('meta name="twitter:image" content="new-image.png"');
 			expect(html).toContain('meta name="image" content="new-image.png"');
