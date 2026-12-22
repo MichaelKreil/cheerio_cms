@@ -72,4 +72,4 @@ classDef subgraphs fill-opacity:0.1, fill:#888, color:#888, stroke:#888;
 
 ## License
 
-Unlicensed
+[Unlicense](LICENSE)
